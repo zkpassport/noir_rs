@@ -36,6 +36,15 @@ If you want to use `Barretenberg` as backend for proving and verifying proofs, y
 noir_rs = { git = "https://github.com/zkpassport/noir_rs.git", tag = "v1.0.0-1", features = ["barretenberg"] }
 ```
 
+When no SRS path is given, the SRS is downloaded from Aztec's servers. That download needs the
+`net-srs` feature, which is on by default and brings in an HTTP client. If you always pass a path,
+turn the default features off to leave the HTTP client out of your build:
+
+```toml
+[dependencies]
+noir_rs = { git = "https://github.com/zkpassport/noir_rs.git", tag = "v1.0.0-1", default-features = false, features = ["barretenberg"] }
+```
+
 ## Usage
 
 Assuming a simple circuit with 3 variables, a, b and res, where res = a \* b. Here's how you would
@@ -53,7 +62,7 @@ const BYTECODE: &str = "H4sIAAAAAAAA/62QQQqAMAwErfigpEna5OZXLLb/f4KKLZbiTQdCQg7D
 
 // Setup the SRS
 // You can provide a path to the SRS transcript file as second argument
-// Otherwise it will be downloaded automatically from Aztec's servers
+// Otherwise it will be downloaded automatically from Aztec's servers (needs the `net-srs` feature)
 setup_srs_from_bytecode(BYTECODE, None, false).unwrap();
 // Alternatively, if you know the circuit size, you can use the following function
 // Assuming the circuit size is 40 here
